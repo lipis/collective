@@ -1,0 +1,46 @@
+---
+import Olympus from './Olympus.astro';
+import { copy, rich, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = copy[lang].litochoro;
+---
+
+<section class="top">
+  <h1>{t.title}</h1>
+  <p>{t.lead}</p>
+</section>
+<Olympus label={t.drawing} />
+<section class="story">
+  {t.text.map((text) => (
+    <p set:html={rich(lang, text)} />
+  ))}
+</section>
+<section class="camp">
+  <div>
+    <h2>{t.dayTitle}</h2>
+    <ol>
+      {t.day.map((step) => (
+        <li>{step}</li>
+      ))}
+    </ol>
+  </div>
+  <div>
+    <h2>{t.campsTitle}</h2>
+    <dl>
+      {t.camps.map(([year, place]) => (
+        <div>
+          <dt>{year}</dt>
+          <dd>{place}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+<section class="climb">
+  <h2>{t.climbTitle}</h2>
+  <p>{t.climb}</p>
+</section>

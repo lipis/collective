@@ -1,0 +1,119 @@
+---
+import Ball from './Ball.astro';
+import {
+  ages,
+  club,
+  copy,
+  link,
+  pages,
+  rich,
+  type Lang,
+  type Program,
+} from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = copy[lang];
+const everyone: Program[] = ['solo', 'sweat'];
+---
+
+<section class="court">
+  <div class="back">
+    <h1>{t.headline}</h1>
+    <p>{t.lead}</p>
+  </div>
+  <a class="box" href={`tel:${club.tel}`}>
+    {t.call}
+    <b class="big">{club.phone}</b>
+  </a>
+  <a class="box" href={club.directions}>
+    {t.visit}
+    <b class="big">
+      {t.street}, {t.town}
+    </b>
+  </a>
+  <Ball class="serve" />
+</section>
+<div class="net" aria-hidden="true"></div>
+
+<section class="who">
+  <h2>{t.who}</h2>
+  <fieldset>
+    <legend>{t.pick}</legend>
+    {ages.map((age, i) => (
+      <>
+        <input type="radio" name="age" id={age.id} checked={i === 0} />
+        <label for={age.id}>{age.years}</label>
+        <div class="fit">
+          <p>{t.balls[age.id as keyof typeof t.balls]}</p>
+          <ul>
+            {age.programs.map((name) => (
+              <li>
+                <a href={club.programs[name]}>{t.programs[name][0]}</a>
+                {t.programs[name][1]}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </>
+    ))}
+    <svg
+      class="size"
+      viewBox="0 0 280 124"
+      role="img"
+      aria-label={t.courtLabel}
+    >
+      <path class="full" d="M21 21h238v82H21z"></path>
+      <g class="lines">
+        <path d="M-119-41h238v82h-238zM-64-41v82M64-41v82M-64 0H64"></path>
+        <path class="middle" d="M0-48v96"></path>
+      </g>
+      <circle class="rally" r="6"></circle>
+    </svg>
+  </fieldset>
+  <ul class="every">
+    {everyone.map((name) => (
+      <li>
+        <a href={club.programs[name]}>{t.programs[name][0]}</a>
+        {t.programs[name][1]}
+      </li>
+    ))}
+  </ul>
+</section>
+
+<section class="since">
+  <h2>{t.story}</h2>
+  <ol>
+    {t.moments.map(([year, text]) => (
+      <li>
+        <b class="big">{year}</b>
+        <p>{text}</p>
+      </li>
+    ))}
+  </ol>
+  <div class="extras">
+    {t.extras.map(([title, text]) => (
+      <div>
+        <h3>{title}</h3>
+        <p set:html={rich(lang, text)} />
+      </div>
+    ))}
+    <p class="reviews">
+      <a href={club.reviews}>{t.reviews}</a>
+    </p>
+  </div>
+</section>
+
+<nav class="explore" aria-label={t.explore}>
+  {pages.map(
+    (name) =>
+      name !== 'home' && (
+        <a href={link(lang, name)}>
+          <b class="big">{t.nav[name]}</b>
+          {t.cards[name]}
+        </a>
+      ),
+  )}
+</nav>

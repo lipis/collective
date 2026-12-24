@@ -1,0 +1,35 @@
+---
+import Page from '../layouts/Page.astro';
+import Home from '../components/Home.astro';
+import Team from '../components/Team.astro';
+import Artemis from '../components/Artemis.astro';
+import Litochoro from '../components/Litochoro.astro';
+import Titles from '../components/Titles.astro';
+import { pages, type Lang } from '../data/site';
+
+export function getStaticPaths() {
+  return (['el', 'en'] as Lang[]).flatMap((lang) =>
+    pages.map((page) => ({
+      params: {
+        path:
+          [lang === 'en' && 'en', page !== 'home' && page]
+            .filter(Boolean)
+            .join('/') || undefined,
+      },
+      props: { lang, page },
+    })),
+  );
+}
+const { lang, page } = Astro.props;
+const Content = {
+  home: Home,
+  team: Team,
+  artemis: Artemis,
+  litochoro: Litochoro,
+  titles: Titles,
+}[page];
+---
+
+<Page lang={lang} page={page}>
+  <Content lang={lang} />
+</Page>

@@ -1,0 +1,41 @@
+---
+import es from 'flag-icons/flags/4x3/es.svg?url';
+import is from 'flag-icons/flags/4x3/is.svg?url';
+import Thing from './Thing.astro';
+import { people } from '../data/people';
+import { copy, rich, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = copy[lang];
+const flags = { es, is };
+---
+
+<section class="top">
+  <h1>{t.teamTitle}</h1>
+  <p>{t.teamLead}</p>
+</section>
+<ul class="team">
+  {people.map((person) => (
+    <li>
+      <div class="tile">
+        <Thing name={person.thing} />
+      </div>
+      <h2>
+        {person.name[lang]}
+        {person.flag && (
+          <img
+            src={flags[person.flag]}
+            alt={t.flags[person.flag]}
+            width="40"
+            height="30"
+          />
+        )}
+      </h2>
+      <p class="role">{person.role[lang]}</p>
+      <p class="text" set:html={rich(lang, person.text[lang])} />
+    </li>
+  ))}
+</ul>

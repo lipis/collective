@@ -1,0 +1,117 @@
+---
+// Olympus from the side of Litochoro: the gorge, the town at its mouth and
+// the bare footprints of the first climb up to Mytikas. The hills go on past
+// the viewBox on both sides, so wide screens show more of them.
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+
+const trail = [
+  [404, 394],
+  [388, 374],
+  [404, 353],
+  [390, 331],
+  [408, 310],
+  [394, 288],
+  [410, 266],
+  [396, 245],
+  [408, 223],
+  [394, 203],
+  [402, 183],
+  [391, 164],
+  [397, 146],
+  [389, 129],
+  [393, 113],
+].map(([x, y], i) => ({ x, y, size: 1.05 - i * 0.045, side: i % 2 ? 1 : -1 }));
+
+const trees = Array.from({ length: 150 }, (_, i) => {
+  const row = Math.floor(i / 2) % 4;
+  const x = 242 - ((i * 47) % 820) - row * 6;
+  return {
+    x: i % 2 ? 800 - x : x,
+    y: 344 + row * 27 + ((i * 13) % 9),
+    size: 0.8 + row * 0.18,
+  };
+})
+  .filter(({ x, y }) => !(x > 575 && x < 712 && y > 352))
+  .map(({ x, y, size }) => {
+    const [w, h] = [10 * size, 26 * size].map((side) => +side.toFixed(1));
+    return `M${x} ${y}l${w}-${h} ${w} ${h}z`;
+  });
+
+const houses = [
+  [276, 410, 24],
+  [342, 396, 26],
+  [446, 398, 26],
+  [512, 411, 24],
+  [306, 402, 30],
+  [476, 404, 30],
+  [324, 420, 28],
+  [460, 422, 28],
+];
+---
+
+<svg
+  class="olympus"
+  viewBox="60 0 680 440"
+  preserveAspectRatio="xMidYMax meet"
+  role="img"
+  aria-label={label}
+>
+  <circle class="sun" cx="560" cy="112" r="44"></circle>
+  <path
+    class="seam"
+    d="M533 78c21 19 21 49 0 68M587 78c-21 19-21 49 0 68"
+  ></path>
+  <path
+    class="ridge"
+    d="M90 440 150 296 205 236l27 10 30-56 24 14 32-62 18 16 20-46 15 18 17-64 16 32 14-22 19 42 15-10 32 60 24-12 40 58 30-10 62 96 60 140z"
+  ></path>
+  <path
+    class="snow"
+    d="M388 66l16 32 14-22 19 42-10 14-9-14-10 22-12-18-9 24-8-20-10 14 0-0 -8-10zM356 112l15 18-10 26-9-14-9 12-7-4zM318 142l18 16-6 20-10-10-14 14 0-14z"
+  ></path>
+  <path
+    class="hill"
+    d="M-2000 440V290H-600C-500 290-440 250-330 240S-70 190 0 176c70-14 130 18 176 52s126 104 200 176v36zM2800 440V280H1400C1300 280 1230 215 1120 210S876 168 800 160c-76-8-142 32-192 74S478 336 414 404v36z"
+  ></path>
+  <path
+    class="hill front"
+    d="M-2000 440V350H-600C-500 350-420 372-300 356S-92 326 0 306c92-20 186 30 246 74l54 60zM2800 440V345H1400C1300 345 1240 332 1130 338S896 318 800 296c-96-22-184 34-238 82l-52 62z"
+  ></path>
+  <path class="tree" d={trees.join('')}></path>
+  <g class="courts" transform="translate(604 366) skewX(-22)">
+    {[0, 1, 2, 3].map((i) => (
+      <path
+        transform={`translate(${(i % 2) * 52} ${Math.floor(i / 2) * 28})`}
+        d="M0 0h46v23H0zM11 0v23M35 0v23M11 11.500h24M23-1v25"
+      />
+    ))}
+  </g>
+  {houses.map(([x, y, w]) => (
+    <g>
+      <path class="wall" d={`M${x} ${y}h${w}v60h-${w}z`} />
+      <path
+        class="window"
+        d={`M${x + 5} ${y + 5}h5v7h-5zM${x + w - 10} ${y + 5}h5v7h-5z`}
+      />
+      <path
+        class="roof"
+        d={`M${x - 3} ${y}l${w / 2 + 3}-11 ${w / 2 + 3} 11z`}
+      />
+    </g>
+  ))}
+  {trail.map(({ x, y, size, side }) => (
+    <g
+      class="foot"
+      transform={`translate(${x} ${y}) rotate(${side * 9}) scale(${size * side} ${size})`}
+    >
+      <path d="M-4-6c3-3 8-2 8 3 0 4-3 5-3 9 0 5-6 5-6 0s-2-9 1-12z" />
+      <circle cx="-4.400" cy="-9.500" r="2" />
+      <circle cx="-0.700" cy="-10.300" r="1.500" />
+      <circle cx="2.300" cy="-9.400" r="1.300" />
+      <circle cx="4.700" cy="-7.700" r="1.200" />
+    </g>
+  ))}
+</svg>

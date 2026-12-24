@@ -1,0 +1,77 @@
+---
+import { Picture } from 'astro:assets';
+import photo from '../assets/lipis-katsalis-artemis.jpg';
+import { artemisTitles } from '../data/titles';
+import { copy, rich, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = copy[lang].artemis;
+---
+
+<section class="top">
+  <h1>{t.name}</h1>
+  <p>{t.lead}</p>
+</section>
+<ul class="numbers">
+  {t.numbers.map(([number, text]) => (
+    <li>
+      <b class="big">{number}</b>
+      {text}
+    </li>
+  ))}
+</ul>
+<section class="story">
+  {t.text.map((text) => (
+    <p set:html={rich(lang, text)} />
+  ))}
+  <p>
+    <a href="https://www.instagram.com/artemis_aslanisvili/">{t.follow}</a>
+  </p>
+</section>
+<section class="won">
+  <h2>{t.titles}</h2>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">{t.year}</th>
+        {t.events.map((event) => (
+          <th scope="col">{event}</th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {artemisTitles.map(({ year, won }) => (
+        <tr>
+          <th scope="row" class="big">
+            {year}
+          </th>
+          {won.map((titles) => (
+            <td>
+              {titles.map((title) =>
+                title ? (
+                  <span class="ball">{title}</span>
+                ) : (
+                  <span class="ball" role="img" aria-label={t.open} />
+                ),
+              )}
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="small">{t.key}</p>
+</section>
+<figure class="photo">
+  <Picture
+    src={photo}
+    alt={t.photo}
+    widths={[400, 640, 1080]}
+    sizes="(min-width: 760px) 560px, 100vw"
+    formats={['avif', 'webp']}
+  />
+  <figcaption>{t.caption}</figcaption>
+</figure>
