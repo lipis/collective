@@ -189,8 +189,7 @@ const el = {
     follow: 'Η Άρτεμις στο Instagram',
     photo:
       'Selfie σε γήπεδο τένις κάτω από συννεφιασμένο ουρανό: Lipis, Κωνσταντίνος Κατσαλής και Άρτεμις Ασλανισβίλι',
-    caption:
-      'Lipis, Κωνσταντίνος Κατσαλής και Άρτεμις Ασλανισβίλι, Ιούλιος 2024.',
+    caption: 'Lipis, Κωνσταντίνος, Άρτεμις\nΙούλιος 2024',
   },
   litochoro: {
     title: 'Λιτόχωρο',
@@ -354,7 +353,7 @@ const en: typeof el = {
     follow: 'Artemis on Instagram',
     photo:
       'A selfie on a tennis court under a cloudy sky: Lipis, Konstantinos Katsalis and Artemis Aslanisvili',
-    caption: 'Lipis, Konstantinos Katsalis and Artemis Aslanisvili, July 2024.',
+    caption: 'Lipis, Konstantinos, Artemis\nJuly 2024',
   },
   litochoro: {
     title: 'Litochoro',

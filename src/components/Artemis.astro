@@ -1,5 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
+import Ball from './Ball.astro';
 import photo from '../assets/lipis-katsalis-artemis.jpg';
 import { artemisTitles } from '../data/titles';
 import { copy, rich, type Lang } from '../data/site';
@@ -65,13 +66,16 @@ const t = copy[lang].artemis;
   </table>
   <p class="small">{t.key}</p>
 </section>
-<figure class="photo">
-  <Picture
-    src={photo}
-    alt={t.photo}
-    widths={[400, 640, 1080]}
-    sizes="(min-width: 760px) 560px, 100vw"
-    formats={['avif', 'webp']}
-  />
-  <figcaption>{t.caption}</figcaption>
-</figure>
+<div class="photo">
+  <figure class="polaroid">
+    <Picture
+      src={photo}
+      alt={t.photo}
+      widths={[216, 432, 648]}
+      sizes="216px"
+      formats={['avif', 'webp']}
+    />
+    <figcaption>{t.caption}</figcaption>
+  </figure>
+  <Ball />
+</div>
