@@ -190,11 +190,12 @@ header nav a {
   filter: drop-shadow(6px 8px 0 rgb(14 48 44 / 0.25));
 }
 .net {
+  --cord: var(--ink);
   height: 30px;
   border-top: 7px solid #fff;
   background:
-    repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 0 7px),
-    repeating-linear-gradient(var(--ink) 0 1px, transparent 0 7px);
+    repeating-linear-gradient(90deg, var(--cord) 0 1px, transparent 0 7px),
+    repeating-linear-gradient(var(--cord) 0 1px, transparent 0 7px);
 }
 
 .who {
@@ -417,30 +418,74 @@ input:checked + label + .fit {
 }
 
 footer {
-  display: grid;
-  gap: 22px;
-  padding: 44px var(--edge) 40px;
   color: #fff;
   background: var(--ink);
 }
 footer :focus-visible {
   outline-color: var(--yellow);
 }
-address {
+footer .net {
+  --cord: rgb(255 255 255 / 0.24);
+}
+.columns {
   display: grid;
-  gap: 2px;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px 20px;
+  padding: 40px var(--edge);
+}
+.about,
+address {
+  grid-column: 1 / -1;
   font-style: normal;
 }
-address b {
-  margin-bottom: 6px;
-  font: 900 1.75rem/1 var(--title);
+.about b {
+  display: flex;
+  gap: 0.3em;
+  align-items: center;
+  font: 900 1.875rem/1 var(--title);
+}
+.about svg {
+  flex: none;
+  width: 0.9em;
+  color: var(--yellow);
+}
+.about p {
+  margin-top: 10px;
+}
+.about p,
+.legal {
+  color: #c9d6cd;
+}
+footer h2 {
+  margin-bottom: 8px;
+  font-size: 1.375rem;
 }
 footer a {
   white-space: nowrap;
 }
-address a {
+.columns a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
   width: fit-content;
-  padding-block: 7px;
+  padding-block: 8px;
+  text-decoration: none;
+}
+.columns a:hover {
+  text-decoration: underline;
+}
+.columns a svg {
+  width: 26px;
+  height: 26px;
+  color: var(--yellow);
+}
+.legal {
+  display: grid;
+  gap: 10px;
+  margin-inline: var(--edge);
+  padding-block: 22px 30px;
+  border-top: 1px solid rgb(255 255 255 / 0.24);
+  font-size: 0.9375rem;
 }
 
 .top {
@@ -922,19 +967,17 @@ dd {
   .explore a:nth-child(even) {
     padding-left: 44px;
   }
-  footer {
-    grid-template-columns: 1fr auto;
-    gap: 40px;
-    padding-block: 64px 56px;
+  .columns {
+    grid-template-columns: auto auto auto;
+    justify-content: space-between;
+    padding-block: 56px 48px;
   }
   address {
-    display: flex;
-    flex-wrap: wrap;
-    grid-column: 1 / -1;
-    gap: 6px 32px;
+    grid-column: auto;
   }
-  address b {
-    flex-basis: 100%;
+  .legal {
+    display: flex;
+    justify-content: space-between;
   }
   .team {
     gap: 64px;
@@ -1039,6 +1082,13 @@ dd {
     justify-content: end;
     gap: 32px;
     margin-right: 40px;
+  }
+  .columns {
+    grid-template-columns: 1fr auto auto auto;
+    gap: clamp(36px, 4.5vw, 72px);
+  }
+  .about {
+    grid-column: auto;
   }
   fieldset {
     grid-template-columns: repeat(5, 76px) 1fr;

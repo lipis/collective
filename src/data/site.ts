@@ -224,6 +224,9 @@ const el = {
     note: 'Οι αθλητές κάτω των 18 δεν αναφέρονται με το όνομά τους.',
   },
   footer: {
+    about: 'Ακαδημία τένις στην Πυλαία Θεσσαλονίκης',
+    contact: 'Επικοινωνία',
+    follow: 'Ακολούθησέ τους',
     official: 'Ανεπίσημη σελίδα. Η επίσημη είναι το',
     made: 'Φτιαγμένο με',
     by: 'από',
@@ -388,6 +391,9 @@ const en: typeof el = {
     note: 'Athletes under 18 are not named.',
   },
   footer: {
+    about: 'Tennis academy in Pylaia, Thessaloniki',
+    contact: 'Contact',
+    follow: 'Follow them',
     official: 'Unofficial page. The club’s own site is',
     made: 'Made with',
     by: 'by',
