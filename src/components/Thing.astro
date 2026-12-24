@@ -1,0 +1,184 @@
+---
+// One flat drawing per person: something they would leave on the court.
+import type { ThingName } from '../data/people';
+
+interface Props {
+  name: ThingName;
+}
+const { name } = Astro.props;
+
+const seam = (x: number, y: number, r: number) => {
+  const a = r * 0.62;
+  const b = r * 0.78;
+  return `M${x - a} ${y - b}q${r * 0.95} ${b} 0 ${2 * b}M${x + a} ${y - b}q${-r * 0.95} ${b} 0 ${2 * b}`;
+};
+const ball = (x: number, y: number, r: number, color: string) => ({
+  x,
+  y,
+  r,
+  color,
+  seam: seam(x, y, r),
+});
+
+const balls = {
+  racket: [ball(126, 112, 19, 'var(--red)')],
+  basket: [0, 1, 2].flatMap((row) =>
+    [0, 1, 2, 3].map((col) =>
+      ball(41 + col * 26, 54 + row * 26, 13, 'var(--yellow)'),
+    ),
+  ),
+  balls: [
+    ball(34, 118, 22, 'var(--red)'),
+    ball(72, 88, 17, 'var(--orange)'),
+    ball(104, 62, 17, 'var(--green)'),
+    ball(134, 36, 17, 'var(--yellow)'),
+  ],
+  shot: [ball(112, 50, 26, 'var(--yellow)')],
+  can: [44, 82, 120].map((x) => ball(x, 80, 19, 'var(--yellow)')),
+}[name as string];
+
+const cones = [
+  [34, 124],
+  [62, 78],
+  [90, 118],
+  [104, 62],
+  [134, 34],
+];
+---
+
+<svg viewBox="0 0 160 160" aria-hidden="true">
+  {name === 'board' && (
+    <g transform="rotate(-9 80 80)">
+      <rect class="ink" x="32" y="22" width="96" height="124" rx="9" />
+      <rect class="white" x="41" y="36" width="78" height="101" rx="2" />
+      <rect class="grey" x="60" y="13" width="40" height="20" rx="6" />
+      <g class="line thin">
+        <path d="M52 48h56v78H52zM52 87h56M52 67h56M52 107h56M80 67v40" />
+      </g>
+      <path class="arrow red" d="M66 118c-6-22 26-28 30-54m-9 8 9-8 6 11" />
+    </g>
+  )}
+  {name === 'racket' && (
+    <g transform="rotate(-28 70 80)">
+      <path
+        class="strings"
+        d={[-18, -9, 0, 9, 18]
+          .map((d) => `M${66 + d} 18v64M36 ${50 + d}h60`)
+          .join('')}
+      />
+      <ellipse class="frame" cx="66" cy="50" rx="29" ry="35" />
+      <path class="frame" d="M52 81l9 22M80 81l-9 22" />
+      <rect class="ink" x="59" y="98" width="14" height="50" rx="6" />
+      <path class="wrap" d="M59 112l14 8M59 124l14 8M59 136l14 8" />
+    </g>
+  )}
+  {name === 'medal' && (
+    <g>
+      <path class="blue" d="M30 8h34l30 62-24 12z" />
+      <path class="white" d="M41 8h12l29 68-9 5z" />
+      <path class="blue" d="M130 8H96L66 70l24 12z" />
+      <path class="white" d="M119 8h-12L78 76l9 5z" />
+      <circle class="gold" cx="80" cy="104" r="40" />
+      <circle class="ring" cx="80" cy="104" r="31" />
+      <path class="ring" d={seam(80, 104, 31)} />
+    </g>
+  )}
+  {name === 'basket' && (
+    <g transform="rotate(-12 80 80)">
+      <path class="frame" d="M27 60c-16 4-16 36 0 40M133 60c16 4 16 36 0 40" />
+      <rect class="ink" x="24" y="36" width="112" height="88" rx="10" />
+    </g>
+  )}
+  {name === 'capsule' && (
+    <g transform="rotate(-32 80 80)">
+      <rect class="ink" x="8" y="46" width="17" height="68" rx="6" />
+      <rect class="ink" x="28" y="54" width="13" height="52" rx="5" />
+      <rect class="ink" x="119" y="54" width="13" height="52" rx="5" />
+      <rect class="ink" x="135" y="46" width="17" height="68" rx="6" />
+      <path class="green" d="M80 65H56a15 15 0 0 0 0 30h24z" />
+      <path class="white" d="M80 65h24a15 15 0 0 1 0 30H80z" />
+      <path class="shine" d="M55 72h18" />
+    </g>
+  )}
+  {name === 'whistle' && (
+    <g transform="rotate(-14 80 80)">
+      <path class="cord" d="M46 86C10 70 14 24 52 22s76 2 92 26" />
+      <path class="red" d="M62 60h82v24H100a36 36 0 1 1-38-24z" />
+      <circle class="ink" cx="66" cy="96" r="13" />
+      <rect class="ink" x="88" y="60" width="16" height="11" />
+      <circle class="hoop" cx="42" cy="84" r="8" />
+    </g>
+  )}
+  {name === 'rope' && (
+    <g>
+      <path
+        class="rope"
+        d="M40 44c-34 50 0 96 34 70s4-70-26-44-8 86 40 72 54-70 28-104"
+      />
+      <rect
+        class="ink"
+        x="30"
+        y="12"
+        width="15"
+        height="42"
+        rx="7"
+        transform="rotate(20 38 33)"
+      />
+      <rect
+        class="ink"
+        x="104"
+        y="6"
+        width="15"
+        height="42"
+        rx="7"
+        transform="rotate(-28 112 27)"
+      />
+    </g>
+  )}
+  {name === 'shot' && (
+    <path class="trail" d="M84 76 34 122M70 62 28 100M98 90l-42 40" />
+  )}
+  {name === 'cones' && (
+    <g>
+      <path class="path" d={`M${cones.map((c) => c.join(' ')).join('L')}`} />
+      {cones.map(([x, y]) => (
+        <>
+          <circle class="orange" cx={x} cy={y} r="17" />
+          <circle class="cone" cx={x} cy={y} r="8" />
+        </>
+      ))}
+    </g>
+  )}
+  <g
+    transform={
+      name === 'can'
+        ? 'rotate(-24 80 80)'
+        : name === 'basket'
+          ? 'rotate(-12 80 80)'
+          : undefined
+    }
+  >
+    {name === 'can' && (
+      <rect class="glass" x="18" y="55" width="126" height="50" rx="9" />
+    )}
+    {balls?.map((b) => (
+      <>
+        <circle cx={b.x} cy={b.y} r={b.r} fill={b.color} />
+        <path class="seam" d={b.seam} />
+      </>
+    ))}
+    {name === 'can' && (
+      <>
+        <rect class="ink" x="12" y="52" width="12" height="56" rx="5" />
+        <rect class="green" x="60" y="55" width="44" height="50" />
+        <path class="shine" d="M32 63h104" />
+      </>
+    )}
+    {name === 'basket' && (
+      <path
+        class="wire"
+        d="M28 41h104v78H28zM54 41v78M80 41v78M106 41v78M28 67h104M28 93h104"
+      />
+    )}
+  </g>
+</svg>

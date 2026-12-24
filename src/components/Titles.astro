@@ -1,0 +1,39 @@
+---
+import { honours, seasons } from '../data/titles';
+import { copy, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = copy[lang].titlesPage;
+const site = (source: string) => new URL(source).hostname.replace('www.', '');
+const groups = [
+  ...seasons.map(({ year, results }) => ({ title: year, results })),
+  ...honours.map(({ title, results }) => ({ title: title[lang], results })),
+];
+---
+
+<section class="top">
+  <h1>{t.title}</h1>
+  <p>{t.lead}</p>
+</section>
+<section class="results">
+  {groups.map(({ title, results }) => (
+    <div>
+      <h2>{title}</h2>
+      <ul>
+        {results.map(({ what, who, source }) => (
+          <li>
+            <b>{what[lang]}</b>
+            {who && <span>{who[lang]}</span>}
+            <a class="small" href={source}>
+              {site(source)}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+  <p class="small">{t.note}</p>
+</section>

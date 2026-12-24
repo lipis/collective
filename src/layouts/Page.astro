@@ -1,0 +1,105 @@
+---
+import '@fontsource-variable/sofia-sans';
+import '@fontsource-variable/sofia-sans-extra-condensed';
+import '../styles/global.css';
+import gr from 'flag-icons/flags/4x3/gr.svg?url';
+import gb from 'flag-icons/flags/4x3/gb.svg?url';
+import Ball from '../components/Ball.astro';
+import {
+  club,
+  copy,
+  indexable,
+  link,
+  pages,
+  type Lang,
+  type PageName,
+} from '../data/site';
+
+interface Props {
+  lang: Lang;
+  page: PageName;
+}
+const { lang, page } = Astro.props;
+const t = copy[lang];
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const url = (path: string) => new URL(path, Astro.site).href;
+const other: Lang = lang === 'el' ? 'en' : 'el';
+const title = page === 'home' ? t.title : `${t.nav[page]} | ${club.name}`;
+const description = page === 'home' ? t.description : t.descriptions[page];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!indexable && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#b4c7a4" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="canonical" href={url(link(lang, page))} />
+    <link rel="alternate" hreflang="el" href={url(link('el', page))} />
+    <link rel="alternate" hreflang="en" href={url(link('en', page))} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url(link(lang, page))} />
+    <meta property="og:image" content={url(`${base}og.png`)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${club.name}: ${t.headline}`} />
+    <meta property="og:locale" content={lang === 'el' ? 'el_GR' : 'en_GB'} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      {t.skip}
+    </a>
+    <header>
+      <a class="brand" href={link(lang, 'home')}>
+        <Ball /> Collective <span>Tennis School</span>
+      </a>
+      <a class="lang" href={link(other, page)} hreflang={other} lang={other}>
+        <img src={other === 'el' ? gr : gb} alt="" width="24" height="18" />
+        {other === 'el' ? 'Ελληνικά' : 'English'}
+      </a>
+      <nav aria-label={t.menu}>
+        {pages.map(
+          (name) =>
+            name !== 'home' && (
+              <a
+                href={link(lang, name)}
+                aria-current={name === page ? 'page' : undefined}
+              >
+                {t.nav[name]}
+              </a>
+            ),
+        )}
+      </nav>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer>
+      <address>
+        <b>{club.name}</b>
+        <a href={club.directions}>
+          {t.street}, {t.town} 55535
+        </a>
+        <a href={`tel:${club.tel}`}>{club.phone}</a>
+        <a href={`mailto:${club.email}`}>{club.email}</a>
+        <a href={club.instagram}>Instagram</a>
+        <a href={club.facebook}>Facebook</a>
+      </address>
+      <p>
+        {t.footer.official} <a href={club.site}>collective-tennis.gr</a>
+      </p>
+      <p>
+        {t.footer.made} ❤️ {t.footer.by} <a href="https://lipis.dev">Lipis</a>
+      </p>
+    </footer>
+  </body>
+</html>
