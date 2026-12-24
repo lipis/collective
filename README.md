@@ -23,7 +23,7 @@ npm run dev
 - `src/components/`: one file per page (`Home`, `Team`, `Artemis`, `Litochoro`, `Titles`), plus the drawings (`Ball`, `Thing`, `Olympus`)
 - `src/styles/global.css`: colours, layout and the court that changes with the age
 
-Built with [Astro](https://astro.build) and plain CSS. The site has no JavaScript, trackers, cookies or external requests. The Sofia Sans fonts are self-hosted.
+Built with [Astro](https://astro.build) and plain CSS. The site has no JavaScript, trackers, cookies or external requests. The Sofia Sans fonts are self-hosted, the icons are from [Phosphor](https://phosphoricons.com) and the flags from [flag-icons](https://flagicons.lipis.dev).
 
 ## Deploy
 

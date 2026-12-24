@@ -4,6 +4,15 @@ import '@fontsource-variable/sofia-sans-extra-condensed';
 import '../styles/global.css';
 import gr from 'flag-icons/flags/4x3/gr.svg?url';
 import gb from 'flag-icons/flags/4x3/gb.svg?url';
+import Envelope from '@phosphor-icons/core/regular/envelope-simple.svg';
+import Facebook from '@phosphor-icons/core/regular/facebook-logo.svg';
+import Instagram from '@phosphor-icons/core/regular/instagram-logo.svg';
+import Medal from '@phosphor-icons/core/regular/medal.svg';
+import Mountains from '@phosphor-icons/core/regular/mountains.svg';
+import Phone from '@phosphor-icons/core/regular/phone.svg';
+import Racquet from '@phosphor-icons/core/regular/racquet.svg';
+import Trophy from '@phosphor-icons/core/regular/trophy.svg';
+import Pin from '../assets/pin.svg';
 import Ball from '../components/Ball.astro';
 import {
   club,
@@ -26,6 +35,12 @@ const url = (path: string) => new URL(path, Astro.site).href;
 const other: Lang = lang === 'el' ? 'en' : 'el';
 const title = page === 'home' ? t.title : `${t.nav[page]} | ${club.name}`;
 const description = page === 'home' ? t.description : t.descriptions[page];
+const icons = {
+  team: Racquet,
+  artemis: Medal,
+  litochoro: Mountains,
+  titles: Trophy,
+};
 ---
 
 <!doctype html>
@@ -84,22 +99,56 @@ const description = page === 'home' ? t.description : t.descriptions[page];
     </main>
 
     <footer>
-      <address>
-        <b>{club.name}</b>
-        <a href={club.directions}>
-          {t.street}, {t.town} 55535
-        </a>
-        <a href={`tel:${club.tel}`}>{club.phone}</a>
-        <a href={`mailto:${club.email}`}>{club.email}</a>
-        <a href={club.instagram}>Instagram</a>
-        <a href={club.facebook}>Facebook</a>
-      </address>
-      <p>
-        {t.footer.official} <a href={club.site}>collective-tennis.gr</a>
-      </p>
-      <p>
-        {t.footer.made} ❤️ {t.footer.by} <a href="https://lipis.dev">Lipis</a>
-      </p>
+      <div class="net" aria-hidden="true"></div>
+      <div class="columns">
+        <div class="about">
+          <b>
+            <Ball /> {club.name}
+          </b>
+          <p>{t.footer.about}</p>
+        </div>
+        <address>
+          <h2>{t.footer.contact}</h2>
+          <a href={club.directions}>
+            <Pin /> {t.street}, {t.town} 55535
+          </a>
+          <a href={`tel:${club.tel}`}>
+            <Phone /> {club.phone}
+          </a>
+          <a href={`mailto:${club.email}`}>
+            <Envelope /> {club.email}
+          </a>
+        </address>
+        <div>
+          <h2>{t.menu}</h2>
+          {pages.map((name) => {
+            if (name === 'home') return;
+            const Icon = icons[name];
+            return (
+              <a href={link(lang, name)}>
+                <Icon /> {t.nav[name]}
+              </a>
+            );
+          })}
+        </div>
+        <div>
+          <h2>{t.footer.follow}</h2>
+          <a href={club.instagram}>
+            <Instagram /> Instagram
+          </a>
+          <a href={club.facebook}>
+            <Facebook /> Facebook
+          </a>
+        </div>
+      </div>
+      <div class="legal">
+        <p>
+          {t.footer.official} <a href={club.site}>collective-tennis.gr</a>
+        </p>
+        <p>
+          {t.footer.made} ❤️ {t.footer.by} <a href="https://lipis.dev">Lipis</a>
+        </p>
+      </div>
     </footer>
   </body>
 </html>
